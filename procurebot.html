@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcureBot — Autonomous Procurement Intelligence | Collectra</title>
+  <meta name="description" content="ProcureBot automates purchase order creation, supplier dispatch, confirmation tracking, and escalation. Full audit trail per PO. Zero manual follow-up." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero-glow { background: radial-gradient(ellipse at 50% 30%, rgba(59,130,246,0.09) 0%, rgba(59,130,246,0.02) 40%, transparent 70%); }
+    .product-page-title span { color: var(--blue); font-family: var(--font-serif); }
+    .feat-tick { background: var(--blue-dim) !important; border-color: rgba(59,130,246,0.2) !important; color: var(--blue) !important; }
+    .product-live-badge { color: var(--blue) !important; background: var(--blue-dim) !important; border-color: rgba(59,130,246,0.2) !important; }
+    .phase-step::before { color: var(--blue) !important; }
+    .plan-features li::before { color: var(--blue) !important; }
+    .featured-plan { border-color: var(--blue) !important; background: linear-gradient(160deg, rgba(59,130,246,0.05) 0%, var(--card) 60%) !important; }
+    .featured-plan:hover { box-shadow: 0 0 60px rgba(59,130,246,0.12) !important; }
+    .plan-badge { background: var(--blue) !important; color: #fff !important; }
+    .btn-waitlist {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blue); color: #fff;
+      padding: 0.9rem 2.2rem; border-radius: var(--radius);
+      font-weight: 700; font-size: 0.92rem; border: none;
+      cursor: pointer; transition: var(--transition); width: 100%; justify-content: center;
+    }
+    .btn-waitlist:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(59,130,246,0.3); }
+    .ai-highlight {
+      background: var(--blue-dim); border: 1px solid rgba(59,130,246,0.2);
+      border-radius: var(--radius-lg); padding: 2rem; margin-top: 2rem;
+    }
+    .ai-highlight-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--blue); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .ai-highlight-text { font-size: 0.95rem; color: var(--white-dim); line-height: 1.75; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-mark">C</span>
+      <span class="logo-text">Collectra</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">← Suite</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#waitlist" class="nav-cta" style="background:var(--blue)!important;">Join Waitlist →</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mob-link">← Back to Suite</a>
+    <a href="#features" class="mob-link">Features</a>
+    <a href="#pricing" class="mob-link">Pricing</a>
+    <a href="#waitlist" class="mob-link" style="color:var(--blue)!important;">Join Waitlist →</a>
+  </div>
+
+  <!-- PRODUCT PAGE HERO -->
+  <section class="product-page-hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="product-live-badge" style="margin-bottom:1.5rem; animation: fadeUp 0.9s ease forwards 0.1s; opacity:0;">
+        ◆ Coming Q4 2026
+      </div>
+      <div class="product-page-title" style="animation: fadeUp 0.9s ease forwards 0.25s; opacity:0;">
+        Procure<span>Bot</span>
+      </div>
+      <p class="product-page-tagline" style="animation: fadeUp 0.9s ease forwards 0.4s; opacity:0;">
+        Your purchase orders — sent, tracked, confirmed. Automatically. Full audit trail per PO, AI-extracted confirmations, and 48-hour escalation logic built in.
+      </p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; animation: fadeUp 0.9s ease forwards 0.55s; opacity:0;">
+        <a href="#waitlist" class="btn-blue">Join Waitlist — Q4 2026 →</a>
+        <a href="#features" class="btn-ghost">See Capabilities</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Auto PO PDF Generation</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>Supplier Email Dispatch</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>AI Confirmation Extraction</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>24hr Auto Follow-Up</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>48hr Manager Escalation</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>Full Audit Trail Per PO</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>Price Deviation Alerts</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>Auto PO PDF Generation</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>Supplier Email Dispatch</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+      <span>AI Confirmation Extraction</span><span class="ticker-dot" style="color:var(--blue)">◆</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="products" id="features">
+    <div class="container">
+      <div class="section-tag blue">Agent Capabilities</div>
+      <h2 class="section-title blue reveal">Procurement that runs<br/><em style="color:var(--blue)">itself, end to end.</em></h2>
+
+      <div class="product-hero-card reveal" style="border-color: rgba(59,130,246,0.15);">
+        <div class="product-hero-inner">
+          <div class="product-hero-left">
+            <div class="product-name-row">
+              <div class="product-icon" style="background:var(--blue);">📋</div>
+              <div>
+                <div class="product-name">ProcureBot</div>
+                <div class="product-tagline-text">Autonomous Procurement Intelligence Agent</div>
+              </div>
+            </div>
+            <p class="product-desc">
+              ProcureBot eliminates WhatsApp procurement chaos. Your team creates a PO entry in two minutes — ProcureBot formats it as a professional PDF, dispatches it to the supplier, tracks confirmation, escalates non-responses, and logs every action with a timestamp. Full audit trail. Zero missed orders.
+            </p>
+            <ul class="product-features-list">
+              <li><span class="feat-tick">✓</span> Auto PO PDF generation from simple data entry</li>
+              <li><span class="feat-tick">✓</span> Professional supplier email dispatch</li>
+              <li><span class="feat-tick">✓</span> AI-extracted confirmation — delivery date, quantity, price</li>
+              <li><span class="feat-tick">✓</span> 24hr auto follow-up if no supplier response</li>
+              <li><span class="feat-tick">✓</span> 48hr manager escalation trigger</li>
+              <li><span class="feat-tick">✓</span> Full audit trail per PO — timestamped</li>
+              <li><span class="feat-tick">✓</span> WhatsApp status update on every state change</li>
+              <li><span class="feat-tick">✓</span> Price deviation alert — flags 10%+ variance from last PO</li>
+            </ul>
+            <div class="ai-highlight">
+              <div class="ai-highlight-label">⚡ AI Intelligence Layer</div>
+              <div class="ai-highlight-text">ProcureBot's AI reads every supplier confirmation email and automatically extracts the confirmed delivery date, quantity, and price — then updates your records without a single keystroke. No manual data entry. No transcription errors.</div>
+            </div>
+          </div>
+          <div class="product-hero-right">
+            <div class="dashboard-mock">
+              <div class="mock-header">
+                <div class="mock-dots"><span></span><span></span><span></span></div>
+                <span class="mock-title">ProcureBot — PO Command Matrix</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-engine-row" style="background:var(--blue-dim); border-color:rgba(59,130,246,0.2);">
+                  <div class="mock-engine-dot" style="background:var(--blue);"></div>
+                  <span class="mock-engine-text" style="color:var(--blue);">PROCUREMENT AGENT ACTIVE — 8 POs UNDER TRACKING</span>
+                </div>
+                <div class="mock-stats-row">
+                  <div class="mock-stat amber">
+                    <div class="mock-stat-label">Awaiting Confirm</div>
+                    <div class="mock-stat-val">3</div>
+                    <div class="mock-stat-sub">POs sent</div>
+                  </div>
+                  <div class="mock-stat red">
+                    <div class="mock-stat-label">Escalated</div>
+                    <div class="mock-stat-val">1</div>
+                    <div class="mock-stat-sub">48hr breach</div>
+                  </div>
+                  <div class="mock-stat green">
+                    <div class="mock-stat-label">Confirmed</div>
+                    <div class="mock-stat-val">4</div>
+                    <div class="mock-stat-sub">This week</div>
+                  </div>
+                </div>
+                <div class="mock-table">
+                  <div class="mock-table-head">
+                    <span>Supplier</span>
+                    <span>PO Value</span>
+                    <span>Sent</span>
+                    <span>Status</span>
+                  </div>
+                  <div class="mock-row">
+                    <span>Medico Supply</span>
+                    <span>৳1,20,000</span>
+                    <span>52hr ago</span>
+                    <span><span class="mock-badge red">Escalated</span></span>
+                  </div>
+                  <div class="mock-row">
+                    <span>ACI Pharma</span>
+                    <span>৳85,000</span>
+                    <span>18hr ago</span>
+                    <span><span class="mock-badge amber">Pending</span></span>
+                  </div>
+                  <div class="mock-row">
+                    <span>Square Dist.</span>
+                    <span>৳2,40,000</span>
+                    <span>6hr ago</span>
+                    <span><span class="mock-badge green">Confirmed</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-tag blue">Deployment Framework</div>
+      <h2 class="section-title blue reveal">From PO entry to<br/><em style="color:var(--blue)">confirmed delivery. Automated.</em></h2>
+      <div class="phases-grid">
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--blue);">Phase 01 — PO Creation</div>
+          <div class="phase-title">Two-Minute Entry. Professional PDF. Dispatched.</div>
+          <p class="phase-desc">Your team enters basic PO data — supplier, items, quantities, price. ProcureBot auto-formats a professional PDF purchase order and emails it directly to the supplier within seconds.</p>
+          <div class="phase-steps">
+            <div class="phase-step">PO data entered in simple form — 2 minutes</div>
+            <div class="phase-step">Professional PDF generated automatically</div>
+            <div class="phase-step">Email dispatched to supplier immediately</div>
+          </div>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--blue);">Phase 02 — Confirmation Tracking</div>
+          <div class="phase-title">AI Reads the Confirmation. Updates the Record.</div>
+          <p class="phase-desc">When the supplier replies, ProcureBot's AI reads the email, extracts confirmed delivery date, quantity, and price — and updates your records automatically. No manual entry. No phone calls to verify.</p>
+          <div class="phase-steps">
+            <div class="phase-step">AI extracts delivery date, quantity, price</div>
+            <div class="phase-step">Ledger updated instantly on confirmation</div>
+            <div class="phase-step">Team notified via WhatsApp on status change</div>
+          </div>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--blue);">Phase 03 — Escalation Protocol</div>
+          <div class="phase-title">No Response? The Agent Escalates. Automatically.</div>
+          <p class="phase-desc">No confirmation in 24 hours triggers an automatic follow-up to the supplier. No confirmation in 48 hours escalates to your procurement manager. Every action is logged with a full timestamp audit trail.</p>
+          <div class="phase-steps">
+            <div class="phase-step">24hr auto follow-up if no response</div>
+            <div class="phase-step">48hr manager escalation triggered</div>
+            <div class="phase-step">Full audit trail per PO — every action logged</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-tag blue">ProcureBot Pricing</div>
+      <h2 class="section-title blue reveal">Launching Q4 2026.<br/><em style="color:var(--blue)">Join the waitlist for early access.</em></h2>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">5,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Up to 50 POs/month</div>
+          <ul class="plan-features">
+            <li>Auto PO PDF generation</li>
+            <li>Supplier email dispatch</li>
+            <li>24hr auto follow-up</li>
+            <li>48hr manager escalation</li>
+            <li>Full audit trail</li>
+            <li>WhatsApp notifications</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('pb-plan').value='starter'" class="btn-outline" style="border-color:rgba(59,130,246,0.3); color:var(--blue);">Join Waitlist →</a>
+        </div>
+        <div class="pricing-card featured-plan reveal">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Growth</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">9,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Up to 200 POs/month</div>
+          <ul class="plan-features">
+            <li>All Starter capabilities</li>
+            <li>AI confirmation extraction</li>
+            <li>Price deviation alerts (10%+)</li>
+            <li>Supplier master database</li>
+            <li>Custom PO templates</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('pb-plan').value='growth'" class="btn-waitlist">Join Waitlist →</a>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="plan-name">Business</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">16,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Unlimited POs</div>
+          <ul class="plan-features">
+            <li>All Growth capabilities</li>
+            <li>Multi-supplier management</li>
+            <li>Custom escalation timelines</li>
+            <li>ERP integration ready</li>
+            <li>Dedicated onboarding</li>
+            <li>API access</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('pb-plan').value='business'" class="btn-outline" style="border-color:rgba(59,130,246,0.3); color:var(--blue);">Join Waitlist →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST FORM -->
+  <section class="contact" id="waitlist" style="background:var(--dark);">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="reveal">
+          <div class="section-tag blue">Early Access</div>
+          <h2 class="contact-title">
+            Secure your place in<br/>
+            <em style="color:var(--blue)">Q4 2026 launch.</em>
+          </h2>
+          <p class="contact-sub">ProcureBot launches Q4 2026. Waitlist members get priority onboarding, locked-in launch pricing, and early access to the AI confirmation extraction module.</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <span>collectra.ops@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💬</span>
+              <a href="https://wa.me/8801804386335" style="color:inherit;">WhatsApp: +880 1804-386335</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <span>Dhaka, Bangladesh</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="contact-form-wrap" style="border-color:rgba(59,130,246,0.15);">
+            <form class="contact-form" id="waitlistForm">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="pb-name" placeholder="e.g. Karim Ahmed" required />
+              </div>
+              <div class="form-group">
+                <label>Business Name</label>
+                <input type="text" id="pb-business" placeholder="e.g. Rahman Garments Ltd" required />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Number</label>
+                <input type="tel" id="pb-whatsapp" placeholder="+880 1XXXXXXXXX" required />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="pb-email" placeholder="you@business.com" required />
+              </div>
+              <div class="form-group">
+                <label>Interested Plan</label>
+                <select id="pb-plan">
+                  <option value="starter">Starter — ৳5,000/month (50 POs)</option>
+                  <option value="growth" selected>Growth — ৳9,000/month (200 POs)</option>
+                  <option value="business">Business — ৳16,000/month (Unlimited)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Monthly PO volume (approx.)</label>
+                <select id="pb-volume">
+                  <option>Less than 20 POs</option>
+                  <option>20 – 50 POs</option>
+                  <option>50 – 200 POs</option>
+                  <option>200+ POs</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Industry</label>
+                <select id="pb-industry">
+                  <option>Garments / Accessories</option>
+                  <option>Plastics / Manufacturing</option>
+                  <option>Food Distribution</option>
+                  <option>Trading / Import-Export</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-waitlist">Join Waitlist — ProcureBot Q4 2026 →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-mark">C</span>
+            <span class="logo-text">Collectra</span>
+          </a>
+          <p>Autonomous operations intelligence for Bangladeshi SMEs. Architected by SCM professionals. Built for the operational realities of South Asian supply chains.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Intelligence Suite</h5>
+            <a href="arcollect.html">ARCollect — Live</a>
+            <a href="stocksentinel.html">StockSentinel — Q3 2026</a>
+            <a href="procurebot.html">ProcureBot — Q4 2026</a>
+            <a href="vendorscore.html">VendorScore — Q1 2027</a>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="index.html#how">Deployment</a>
+            <a href="arcollect.html#pricing">ARCollect Pricing</a>
+            <a href="arcollect.html#contact">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Collectra. Engineered in Bangladesh 🇧🇩</span>
+        <span class="footer-mono">ProcureBot — Q4 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">✅ Waitlist confirmed — we'll contact you before Q4 2026 launch.</div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const payload = {
+        product: 'ProcureBot',
+        type: 'waitlist',
+        name: document.getElementById('pb-name').value,
+        business: document.getElementById('pb-business').value,
+        whatsapp: document.getElementById('pb-whatsapp').value,
+        email: document.getElementById('pb-email').value,
+        plan: document.getElementById('pb-plan').value,
+        volume: document.getElementById('pb-volume').value,
+        industry: document.getElementById('pb-industry').value,
+        submitted_at: new Date().toISOString()
+      };
+      try {
+        await fetch('https://collectra.app.n8n.cloud/webhook/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch(err) {}
+      window.location.href = 'thankyou.html?product=ProcureBot&type=waitlist';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VendorScore — Autonomous Supplier Intelligence | Collectra</title>
+  <meta name="description" content="VendorScore tracks delivery performance, quality rejection rates, and price deviation per supplier. Monthly AI-generated scorecards. Emailed automatically." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hero-glow { background: radial-gradient(ellipse at 50% 30%, rgba(139,92,246,0.09) 0%, rgba(139,92,246,0.02) 40%, transparent 70%); }
+    .product-page-title span { color: var(--purple); font-family: var(--font-serif); }
+    .feat-tick { background: var(--purple-dim) !important; border-color: rgba(139,92,246,0.2) !important; color: var(--purple) !important; }
+    .product-live-badge { color: var(--purple) !important; background: var(--purple-dim) !important; border-color: rgba(139,92,246,0.2) !important; }
+    .phase-step::before { color: var(--purple) !important; }
+    .plan-features li::before { color: var(--purple) !important; }
+    .featured-plan { border-color: var(--purple) !important; background: linear-gradient(160deg, rgba(139,92,246,0.05) 0%, var(--card) 60%) !important; }
+    .featured-plan:hover { box-shadow: 0 0 60px rgba(139,92,246,0.12) !important; }
+    .plan-badge { background: var(--purple) !important; color: #fff !important; }
+    .btn-waitlist {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--purple); color: #fff;
+      padding: 0.9rem 2.2rem; border-radius: var(--radius);
+      font-weight: 700; font-size: 0.92rem; border: none;
+      cursor: pointer; transition: var(--transition); width: 100%; justify-content: center;
+    }
+    .btn-waitlist:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(139,92,246,0.3); }
+    .ai-highlight {
+      background: var(--purple-dim); border: 1px solid rgba(139,92,246,0.2);
+      border-radius: var(--radius-lg); padding: 2rem; margin-top: 2rem;
+    }
+    .ai-highlight-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--purple); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .ai-highlight-text { font-size: 0.95rem; color: var(--white-dim); line-height: 1.75; }
+    .score-bar-wrap { margin-top: 1rem; }
+    .score-bar-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.6rem; }
+    .score-bar-label { font-size: 0.65rem; font-family: var(--font-mono); color: var(--white-dimmer); width: 80px; flex-shrink: 0; }
+    .score-bar-track { flex: 1; height: 6px; background: var(--card-border); border-radius: 3px; overflow: hidden; }
+    .score-bar-fill { height: 100%; border-radius: 3px; }
+    .score-bar-val { font-size: 0.68rem; font-family: var(--font-mono); color: var(--white-dim); width: 35px; text-align: right; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-mark">C</span>
+      <span class="logo-text">Collectra</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">← Suite</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#waitlist" class="nav-cta" style="background:var(--purple)!important;">Join Waitlist →</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mob-link">← Back to Suite</a>
+    <a href="#features" class="mob-link">Features</a>
+    <a href="#pricing" class="mob-link">Pricing</a>
+    <a href="#waitlist" class="mob-link" style="color:var(--purple)!important;">Join Waitlist →</a>
+  </div>
+
+  <!-- PRODUCT PAGE HERO -->
+  <section class="product-page-hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="product-live-badge" style="margin-bottom:1.5rem; animation: fadeUp 0.9s ease forwards 0.1s; opacity:0;">
+        ◆ Coming Q1 2027
+      </div>
+      <div class="product-page-title" style="animation: fadeUp 0.9s ease forwards 0.25s; opacity:0;">
+        Vendor<span>Score</span>
+      </div>
+      <p class="product-page-tagline" style="animation: fadeUp 0.9s ease forwards 0.4s; opacity:0;">
+        Know exactly which suppliers are costing you money. Monthly AI-generated performance scorecards, auto-emailed to each supplier with personalised improvement notes.
+      </p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; animation: fadeUp 0.9s ease forwards 0.55s; opacity:0;">
+        <a href="#waitlist" class="btn-purple">Join Waitlist — Q1 2027 →</a>
+        <a href="#features" class="btn-ghost">See Capabilities</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Delivery Performance Tracking</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+      <span>Quality Rejection Rate Analysis</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+      <span>Price Deviation Monitoring</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+      <span>Monthly PDF Scorecards</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+      <span>AI Supplier Review Letters</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+      <span>12-Month Trend Analysis</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+      <span>Delivery Performance Tracking</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+      <span>Quality Rejection Rate Analysis</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+      <span>Price Deviation Monitoring</span><span class="ticker-dot" style="color:var(--purple)">◆</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="products" id="features">
+    <div class="container">
+      <div class="section-tag purple">Agent Capabilities</div>
+      <h2 class="section-title purple reveal">Stop choosing suppliers<br/><em style="color:var(--purple)">on gut feel.</em></h2>
+
+      <div class="product-hero-card reveal" style="border-color: rgba(139,92,246,0.15);">
+        <div class="product-hero-inner">
+          <div class="product-hero-left">
+            <div class="product-name-row">
+              <div class="product-icon" style="background:var(--purple);">📊</div>
+              <div>
+                <div class="product-name">VendorScore</div>
+                <div class="product-tagline-text">Autonomous Supplier Intelligence Agent</div>
+              </div>
+            </div>
+            <p class="product-desc">
+              VendorScore tracks every supplier on delivery rate, quality rejection rate, and price stability — then generates a branded performance scorecard per supplier every month, auto-emails it with a personalised AI-written improvement note, and delivers your management team a full ranking report. Data-driven supplier relationships, fully automated.
+            </p>
+            <ul class="product-features-list">
+              <li><span class="feat-tick">✓</span> Delivery performance tracking — PO date vs actual arrival</li>
+              <li><span class="feat-tick">✓</span> Quality rejection rate per supplier — monthly</li>
+              <li><span class="feat-tick">✓</span> Price deviation tracking over time</li>
+              <li><span class="feat-tick">✓</span> Monthly PDF scorecard per supplier — auto-generated</li>
+              <li><span class="feat-tick">✓</span> Scorecard auto-emailed to supplier with improvement note</li>
+              <li><span class="feat-tick">✓</span> Internal traffic-light ranking dashboard</li>
+              <li><span class="feat-tick">✓</span> 12-month trend chart per supplier</li>
+              <li><span class="feat-tick">✓</span> AI-generated personalised supplier review letters</li>
+            </ul>
+            <div class="ai-highlight">
+              <div class="ai-highlight-label">⚡ AI Intelligence Layer</div>
+              <div class="ai-highlight-text">VendorScore's AI generates personalised supplier review letters based on each scorecard's specific data — professional in tone, precise in numbers, specific to that supplier's performance. Your procurement team sends data-backed feedback at scale, without writing a single email.</div>
+            </div>
+          </div>
+          <div class="product-hero-right">
+            <div class="dashboard-mock">
+              <div class="mock-header">
+                <div class="mock-dots"><span></span><span></span><span></span></div>
+                <span class="mock-title">VendorScore — Supplier Intelligence</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-engine-row" style="background:var(--purple-dim); border-color:rgba(139,92,246,0.2);">
+                  <div class="mock-engine-dot" style="background:var(--purple);"></div>
+                  <span class="mock-engine-text" style="color:var(--purple);">MONTHLY SCORECARDS GENERATED — JUNE 2026</span>
+                </div>
+                <div class="mock-stats-row">
+                  <div class="mock-stat green">
+                    <div class="mock-stat-label">Top Suppliers</div>
+                    <div class="mock-stat-val">8</div>
+                    <div class="mock-stat-sub">Score &gt; 85%</div>
+                  </div>
+                  <div class="mock-stat amber">
+                    <div class="mock-stat-label">Watch List</div>
+                    <div class="mock-stat-val">4</div>
+                    <div class="mock-stat-sub">Score 60–85%</div>
+                  </div>
+                  <div class="mock-stat red">
+                    <div class="mock-stat-label">At Risk</div>
+                    <div class="mock-stat-val">2</div>
+                    <div class="mock-stat-sub">Score &lt; 60%</div>
+                  </div>
+                </div>
+                <!-- Supplier scorecard preview -->
+                <div class="mock-table">
+                  <div class="mock-table-head">
+                    <span>Supplier</span>
+                    <span>Score</span>
+                    <span>Trend</span>
+                    <span>Status</span>
+                  </div>
+                  <div class="mock-row">
+                    <span>ACI Pharma</span>
+                    <span>92%</span>
+                    <span>↑ +4%</span>
+                    <span><span class="mock-badge green">Top Tier</span></span>
+                  </div>
+                  <div class="mock-row">
+                    <span>Medico Supply</span>
+                    <span>71%</span>
+                    <span>↓ -6%</span>
+                    <span><span class="mock-badge amber">Watch</span></span>
+                  </div>
+                  <div class="mock-row">
+                    <span>BD Traders</span>
+                    <span>54%</span>
+                    <span>↓ -12%</span>
+                    <span><span class="mock-badge red">At Risk</span></span>
+                  </div>
+                </div>
+                <!-- Score bars -->
+                <div style="background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius); padding:1rem;">
+                  <div style="font-size:0.6rem; font-family:var(--font-mono); color:var(--white-dimmer); margin-bottom:0.8rem; letter-spacing:0.08em;">BD TRADERS — SCORECARD BREAKDOWN</div>
+                  <div class="score-bar-wrap">
+                    <div class="score-bar-row">
+                      <span class="score-bar-label">Delivery</span>
+                      <div class="score-bar-track"><div class="score-bar-fill" style="width:58%; background:#EF4444;"></div></div>
+                      <span class="score-bar-val">58%</span>
+                    </div>
+                    <div class="score-bar-row">
+                      <span class="score-bar-label">Quality</span>
+                      <div class="score-bar-track"><div class="score-bar-fill" style="width:62%; background:#F59E0B;"></div></div>
+                      <span class="score-bar-val">62%</span>
+                    </div>
+                    <div class="score-bar-row">
+                      <span class="score-bar-label">Price Stab.</span>
+                      <div class="score-bar-track"><div class="score-bar-fill" style="width:44%; background:#EF4444;"></div></div>
+                      <span class="score-bar-val">44%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-tag purple">Deployment Framework</div>
+      <h2 class="section-title purple reveal">From performance data<br/><em style="color:var(--purple)">to ranked supplier intelligence.</em></h2>
+      <div class="phases-grid">
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--purple);">Phase 01 — Data Logging</div>
+          <div class="phase-title">Your Team Logs. The Agent Does the Rest.</div>
+          <p class="phase-desc">After each order, your team logs delivery dates, quality outcomes, and invoice prices into your existing records. VendorScore connects directly — no new software, no migration.</p>
+          <div class="phase-steps">
+            <div class="phase-step">Delivery date vs PO date logged per order</div>
+            <div class="phase-step">Quality rejection outcomes recorded</div>
+            <div class="phase-step">Invoice price tracked against last PO baseline</div>
+          </div>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--purple);">Phase 02 — Scoring Engine</div>
+          <div class="phase-title">Composite Score. Per Supplier. Every Month.</div>
+          <p class="phase-desc">VendorScore calculates a composite performance score per supplier — weighting delivery rate, quality rate, and price stability. A branded PDF scorecard is auto-generated for each supplier at month-end.</p>
+          <div class="phase-steps">
+            <div class="phase-step">Composite score calculated across 3 dimensions</div>
+            <div class="phase-step">12-month trend chart generated per supplier</div>
+            <div class="phase-step">PDF scorecard auto-generated with branding</div>
+          </div>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--purple);">Phase 03 — Distribution & Ranking</div>
+          <div class="phase-title">Scorecards Sent. Management Ranked. Automatically.</div>
+          <p class="phase-desc">Each supplier receives their scorecard with an AI-written personalised improvement note. Your management team receives a full ranking report — best to worst — every month. No manual compilation.</p>
+          <div class="phase-steps">
+            <div class="phase-step">Scorecard auto-emailed to each supplier</div>
+            <div class="phase-step">AI personalised improvement note included</div>
+            <div class="phase-step">Management ranking report delivered monthly</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-tag purple">VendorScore Pricing</div>
+      <h2 class="section-title purple reveal">Launching Q1 2027.<br/><em style="color:var(--purple)">Join the waitlist for early access.</em></h2>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">6,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Up to 10 suppliers</div>
+          <ul class="plan-features">
+            <li>Delivery performance tracking</li>
+            <li>Quality rejection rate</li>
+            <li>Monthly PDF scorecard</li>
+            <li>Auto-email to supplier</li>
+            <li>Management ranking report</li>
+            <li>Native ledger integration</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('vs-plan').value='starter'" class="btn-outline" style="border-color:rgba(139,92,246,0.3); color:var(--purple);">Join Waitlist →</a>
+        </div>
+        <div class="pricing-card featured-plan reveal">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Growth</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">11,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Up to 30 suppliers</div>
+          <ul class="plan-features">
+            <li>All Starter capabilities</li>
+            <li>Price deviation tracking</li>
+            <li>12-month trend charts</li>
+            <li>AI personalised review letters</li>
+            <li>Traffic-light ranking dashboard</li>
+            <li>Alternative supplier suggestions</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('vs-plan').value='growth'" class="btn-waitlist">Join Waitlist →</a>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="plan-name">Business</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">18,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Unlimited suppliers</div>
+          <ul class="plan-features">
+            <li>All Growth capabilities</li>
+            <li>Multi-category supplier tracking</li>
+            <li>Buyer compliance reporting</li>
+            <li>Custom scorecard branding</li>
+            <li>API access</li>
+            <li>Dedicated onboarding</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('vs-plan').value='business'" class="btn-outline" style="border-color:rgba(139,92,246,0.3); color:var(--purple);">Join Waitlist →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST FORM -->
+  <section class="contact" id="waitlist" style="background:var(--dark);">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="reveal">
+          <div class="section-tag purple">Early Access</div>
+          <h2 class="contact-title">
+            Secure your place in<br/>
+            <em style="color:var(--purple)">Q1 2027 launch.</em>
+          </h2>
+          <p class="contact-sub">VendorScore launches Q1 2027. Waitlist members get priority onboarding, locked-in launch pricing, and early access to the AI supplier review letter module.</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <span>collectra.ops@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💬</span>
+              <a href="https://wa.me/8801804386335" style="color:inherit;">WhatsApp: +880 1804-386335</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <span>Dhaka, Bangladesh</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="contact-form-wrap" style="border-color:rgba(139,92,246,0.15);">
+            <form class="contact-form" id="waitlistForm">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="vs-name" placeholder="e.g. Karim Ahmed" required />
+              </div>
+              <div class="form-group">
+                <label>Business Name</label>
+                <input type="text" id="vs-business" placeholder="e.g. Rahman Manufacturing Ltd" required />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Number</label>
+                <input type="tel" id="vs-whatsapp" placeholder="+880 1XXXXXXXXX" required />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="vs-email" placeholder="you@business.com" required />
+              </div>
+              <div class="form-group">
+                <label>Interested Plan</label>
+                <select id="vs-plan">
+                  <option value="starter">Starter — ৳6,000/month (10 suppliers)</option>
+                  <option value="growth" selected>Growth — ৳11,000/month (30 suppliers)</option>
+                  <option value="business">Business — ৳18,000/month (Unlimited)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Number of active suppliers</label>
+                <select id="vs-suppliers">
+                  <option>Less than 5</option>
+                  <option>5 – 15</option>
+                  <option>15 – 30</option>
+                  <option>30+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Industry</label>
+                <select id="vs-industry">
+                  <option>Manufacturing</option>
+                  <option>Import / Export</option>
+                  <option>Garments / Textiles</option>
+                  <option>FMCG / Distribution</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-waitlist">Join Waitlist — VendorScore Q1 2027 →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-mark">C</span>
+            <span class="logo-text">Collectra</span>
+          </a>
+          <p>Autonomous operations intelligence for Bangladeshi SMEs. Architected by SCM professionals. Built for the operational realities of South Asian supply chains.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Intelligence Suite</h5>
+            <a href="arcollect.html">ARCollect — Live</a>
+            <a href="stocksentinel.html">StockSentinel — Q3 2026</a>
+            <a href="procurebot.html">ProcureBot — Q4 2026</a>
+            <a href="vendorscore.html">VendorScore — Q1 2027</a>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="index.html#how">Deployment</a>
+            <a href="arcollect.html#pricing">ARCollect Pricing</a>
+            <a href="arcollect.html#contact">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Collectra. Engineered in Bangladesh 🇧🇩</span>
+        <span class="footer-mono">VendorScore — Q1 2027</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">✅ Waitlist confirmed — we'll contact you before Q1 2027 launch.</div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const payload = {
+        product: 'VendorScore',
+        type: 'waitlist',
+        name: document.getElementById('vs-name').value,
+        business: document.getElementById('vs-business').value,
+        whatsapp: document.getElementById('vs-whatsapp').value,
+        email: document.getElementById('vs-email').value,
+        plan: document.getElementById('vs-plan').value,
+        suppliers: document.getElementById('vs-suppliers').value,
+        industry: document.getElementById('vs-industry').value,
+        submitted_at: new Date().toISOString()
+      };
+      try {
+        await fetch('https://collectra.app.n8n.cloud/webhook/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch(err) {}
+      window.location.href = 'thankyou.html?product=VendorScore&type=waitlist';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockSentinel — Autonomous Inventory Intelligence | Collectra</title>
+  <meta name="description" content="StockSentinel monitors every SKU hourly, triggers reorder emails automatically, and delivers daily low-stock summaries. Never discover a stockout after it happens." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root { --product-accent: var(--amber); --product-accent-dim: var(--amber-dim); --product-glow: rgba(245,158,11,0.15); }
+    .hero-glow { background: radial-gradient(ellipse at 50% 30%, rgba(245,158,11,0.09) 0%, rgba(245,158,11,0.02) 40%, transparent 70%); }
+    .product-page-title { color: var(--white); }
+    .product-page-title span { color: var(--amber); font-family: var(--font-serif); }
+    .feat-tick { background: var(--amber-dim) !important; border-color: rgba(245,158,11,0.2) !important; color: var(--amber) !important; }
+    .product-live-badge { color: var(--amber) !important; background: var(--amber-dim) !important; border-color: rgba(245,158,11,0.2) !important; }
+    .product-live-badge .badge-dot { background: var(--amber) !important; }
+    .phase-step::before { color: var(--amber) !important; }
+    .plan-features li::before { color: var(--amber) !important; }
+    .featured-plan { border-color: var(--amber) !important; background: linear-gradient(160deg, rgba(245,158,11,0.05) 0%, var(--card) 60%) !important; }
+    .featured-plan:hover { box-shadow: 0 0 60px rgba(245,158,11,0.15) !important; }
+    .plan-badge { background: var(--amber) !important; color: var(--black) !important; }
+    .btn-waitlist {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--amber); color: var(--black);
+      padding: 0.9rem 2.2rem; border-radius: var(--radius);
+      font-weight: 700; font-size: 0.92rem; border: none;
+      cursor: pointer; transition: var(--transition); width: 100%; justify-content: center;
+    }
+    .btn-waitlist:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,158,11,0.3); }
+    .ai-highlight {
+      background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.2);
+      border-radius: var(--radius-lg); padding: 2rem;
+      margin-top: 2rem;
+    }
+    .ai-highlight-label { font-family: var(--font-mono); font-size: 0.65rem; color: var(--amber); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .ai-highlight-text { font-size: 0.95rem; color: var(--white-dim); line-height: 1.75; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-mark">C</span>
+      <span class="logo-text">Collectra</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">← Suite</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#waitlist" class="nav-cta" style="background:var(--amber)!important;">Join Waitlist →</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" class="mob-link">← Back to Suite</a>
+    <a href="#features" class="mob-link">Features</a>
+    <a href="#pricing" class="mob-link">Pricing</a>
+    <a href="#waitlist" class="mob-link" style="color:var(--amber)!important;">Join Waitlist →</a>
+  </div>
+
+  <!-- PRODUCT PAGE HERO -->
+  <section class="product-page-hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="product-live-badge" style="margin-bottom:1.5rem; animation: fadeUp 0.9s ease forwards 0.1s; opacity:0;">
+        ◆ Coming Q3 2026
+      </div>
+      <div class="product-page-title" style="animation: fadeUp 0.9s ease forwards 0.25s; opacity:0;">
+        Stock<span>Sentinel</span>
+      </div>
+      <p class="product-page-tagline" style="animation: fadeUp 0.9s ease forwards 0.4s; opacity:0;">
+        Never discover a stockout after it happens. Hourly SKU monitoring with autonomous reorder execution and demand forecasting built in.
+      </p>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap; animation: fadeUp 0.9s ease forwards 0.55s; opacity:0;">
+        <a href="#waitlist" class="btn-amber">Join Waitlist — Q3 2026 →</a>
+        <a href="#features" class="btn-ghost">See Capabilities</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Hourly SKU Monitoring</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>Autonomous Reorder Execution</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>90-Day Demand Forecasting</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>ABC Stock Classification</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>Daily WhatsApp Summary</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>Weekly PDF Health Report</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>Hourly SKU Monitoring</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>Autonomous Reorder Execution</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>90-Day Demand Forecasting</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+      <span>Zero Stockout Tolerance</span><span class="ticker-dot" style="color:var(--amber)">◆</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="products" id="features">
+    <div class="container">
+      <div class="section-tag amber">Agent Capabilities</div>
+      <h2 class="section-title amber reveal">Inventory intelligence that<br/><em style="color:var(--amber)">acts before you ask.</em></h2>
+
+      <div class="product-hero-card reveal" style="border-color: rgba(245,158,11,0.15);">
+        <div class="product-hero-inner">
+          <div class="product-hero-left">
+            <div class="product-name-row">
+              <div class="product-icon" style="background:var(--amber);">📦</div>
+              <div>
+                <div class="product-name">StockSentinel</div>
+                <div class="product-tagline-text">Autonomous Inventory Intelligence Agent</div>
+              </div>
+            </div>
+            <p class="product-desc">
+              StockSentinel runs a continuous hourly scan of your entire SKU catalogue. The moment any item breaches your reorder threshold — the agent fires a professional supplier email automatically, sends your manager a WhatsApp alert, and logs the event. No manual checking. No delayed discovery. No stockouts.
+            </p>
+            <ul class="product-features-list">
+              <li><span class="feat-tick">✓</span> Hourly SKU monitoring across full catalogue</li>
+              <li><span class="feat-tick">✓</span> Autonomous reorder email to supplier on breach</li>
+              <li><span class="feat-tick">✓</span> Daily WhatsApp low-stock summary to manager</li>
+              <li><span class="feat-tick">✓</span> Weekly colour-coded inventory health PDF</li>
+              <li><span class="feat-tick">✓</span> Per-SKU pause/resume control</li>
+              <li><span class="feat-tick">✓</span> ABC classification — fast, slow, dead stock</li>
+              <li><span class="feat-tick">✓</span> Native ledger sync — no new software needed</li>
+              <li><span class="feat-tick">✓</span> AI demand forecasting from 90-day sales history</li>
+            </ul>
+            <div class="ai-highlight">
+              <div class="ai-highlight-label">⚡ AI Intelligence Layer</div>
+              <div class="ai-highlight-text">StockSentinel's demand forecasting module analyses 90 days of sales velocity to predict exactly when each SKU will breach its reorder point — before it happens. Your procurement team gets advance notice, not emergency calls.</div>
+            </div>
+          </div>
+          <div class="product-hero-right">
+            <!-- Stock mockup -->
+            <div class="dashboard-mock">
+              <div class="mock-header">
+                <div class="mock-dots"><span></span><span></span><span></span></div>
+                <span class="mock-title">StockSentinel — Inventory Matrix</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-engine-row" style="background:var(--amber-dim); border-color:rgba(245,158,11,0.2);">
+                  <div class="mock-engine-dot" style="background:var(--amber);"></div>
+                  <span class="mock-engine-text" style="color:var(--amber);">SENTINEL ACTIVE — HOURLY SCAN CYCLE RUNNING</span>
+                </div>
+                <div class="mock-stats-row">
+                  <div class="mock-stat red">
+                    <div class="mock-stat-label">Critical SKUs</div>
+                    <div class="mock-stat-val">4</div>
+                    <div class="mock-stat-sub">Below reorder</div>
+                  </div>
+                  <div class="mock-stat amber">
+                    <div class="mock-stat-label">Low Stock</div>
+                    <div class="mock-stat-val">11</div>
+                    <div class="mock-stat-sub">Watch list</div>
+                  </div>
+                  <div class="mock-stat green">
+                    <div class="mock-stat-label">Healthy SKUs</div>
+                    <div class="mock-stat-val">843</div>
+                    <div class="mock-stat-sub">Total monitored</div>
+                  </div>
+                </div>
+                <div class="mock-table">
+                  <div class="mock-table-head">
+                    <span>SKU</span>
+                    <span>Stock</span>
+                    <span>ROP</span>
+                    <span>Status</span>
+                  </div>
+                  <div class="mock-row">
+                    <span>Paracetamol 500mg</span>
+                    <span>120 pcs</span>
+                    <span>500</span>
+                    <span><span class="mock-badge red">Reordered</span></span>
+                  </div>
+                  <div class="mock-row">
+                    <span>Antacid Syrup</span>
+                    <span>48 btl</span>
+                    <span>100</span>
+                    <span><span class="mock-badge red">Critical</span></span>
+                  </div>
+                  <div class="mock-row">
+                    <span>Vitamin C 1000mg</span>
+                    <span>280 pcs</span>
+                    <span>400</span>
+                    <span><span class="mock-badge amber">Watch</span></span>
+                  </div>
+                </div>
+                <div class="mock-engine-row" style="background:rgba(34,197,94,0.06); border-color:rgba(34,197,94,0.15); margin-top:0;">
+                  <div class="mock-engine-dot" style="background:#22C55E;"></div>
+                  <span class="mock-engine-text" style="color:#22C55E;">REORDER EMAIL SENT TO SUPPLIER — 2 mins ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-tag amber">Deployment Framework</div>
+      <h2 class="section-title amber reveal">Five steps to<br/><em style="color:var(--amber)">zero stockout operations.</em></h2>
+      <div class="phases-grid">
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--amber);">Step 01 — Data Foundation</div>
+          <div class="phase-title">Your Inventory Data — Already Where It Is</div>
+          <p class="phase-desc">Your inventory data lives in your existing records — updated daily by your team. StockSentinel connects directly. No migration. No new software to learn.</p>
+          <div class="phase-steps">
+            <div class="phase-step" style="--accent:var(--amber)">SKU list and reorder points mapped</div>
+            <div class="phase-step">Supplier email contacts loaded into agent</div>
+            <div class="phase-step">Manager WhatsApp delivery configured</div>
+          </div>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--amber);">Step 02 — Continuous Monitoring</div>
+          <div class="phase-title">Every SKU. Every Hour. Automatically.</div>
+          <p class="phase-desc">StockSentinel evaluates your full SKU catalogue on the hour. The moment any item breaches its reorder point — the agent takes action immediately. Not tomorrow. Not next week.</p>
+          <div class="phase-steps">
+            <div class="phase-step">Hourly breach detection across all SKUs</div>
+            <div class="phase-step">ABC classification updated continuously</div>
+            <div class="phase-step">Demand velocity tracked in real time</div>
+          </div>
+        </div>
+        <div class="phase-card reveal">
+          <div class="phase-num" style="color:var(--amber);">Step 03 — Autonomous Response</div>
+          <div class="phase-title">Reorder Email Sent. Manager Alerted. Logged.</div>
+          <p class="phase-desc">On breach, the agent dispatches a professional reorder email to the supplier, sends the manager a WhatsApp alert with the full low-stock summary, and logs the event with a timestamp. Zero manual steps.</p>
+          <div class="phase-steps">
+            <div class="phase-step">Professional supplier reorder email auto-sent</div>
+            <div class="phase-step">WhatsApp morning digest delivered to manager</div>
+            <div class="phase-step">Weekly PDF health report auto-generated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-tag amber">StockSentinel Pricing</div>
+      <h2 class="section-title amber reveal">Launching Q3 2026.<br/><em style="color:var(--amber)">Join the waitlist for early access.</em></h2>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">4,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Up to 500 SKUs</div>
+          <ul class="plan-features">
+            <li>Hourly SKU monitoring</li>
+            <li>Autonomous reorder email</li>
+            <li>Daily WhatsApp summary</li>
+            <li>Weekly PDF health report</li>
+            <li>Per-SKU pause/resume</li>
+            <li>Native ledger integration</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('ws-plan').value='starter'" class="btn-outline" style="border-color:rgba(245,158,11,0.3); color:var(--amber);">Join Waitlist →</a>
+        </div>
+        <div class="pricing-card featured-plan reveal">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Growth</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">8,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Up to 2,000 SKUs</div>
+          <ul class="plan-features">
+            <li>All Starter capabilities</li>
+            <li>ABC stock classification</li>
+            <li>90-day demand forecasting</li>
+            <li>Custom reorder thresholds</li>
+            <li>Supplier master database</li>
+            <li>Priority support</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('ws-plan').value='growth'" class="btn-waitlist">Join Waitlist →</a>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="plan-name">Business</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">14,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">Unlimited SKUs</div>
+          <ul class="plan-features">
+            <li>All Growth capabilities</li>
+            <li>Multi-warehouse support</li>
+            <li>Multi-supplier management</li>
+            <li>Custom PDF report branding</li>
+            <li>Dedicated onboarding</li>
+            <li>API access</li>
+          </ul>
+          <a href="#waitlist" onclick="document.getElementById('ws-plan').value='business'" class="btn-outline" style="border-color:rgba(245,158,11,0.3); color:var(--amber);">Join Waitlist →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST FORM -->
+  <section class="contact" id="waitlist" style="background:var(--dark);">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="reveal">
+          <div class="section-tag amber">Early Access</div>
+          <h2 class="contact-title">
+            Secure your place in<br/>
+            <em style="color:var(--amber)">Q3 2026 launch.</em>
+          </h2>
+          <p class="contact-sub">StockSentinel launches Q3 2026. Waitlist members get priority onboarding, locked-in launch pricing, and direct input into the product roadmap.</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <span>collectra.ops@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💬</span>
+              <a href="https://wa.me/8801804386335" style="color:inherit;">WhatsApp: +880 1804-386335</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <span>Dhaka, Bangladesh</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="contact-form-wrap" style="border-color:rgba(245,158,11,0.15);">
+            <form class="contact-form" id="waitlistForm">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="ws-name" placeholder="e.g. Karim Ahmed" required />
+              </div>
+              <div class="form-group">
+                <label>Business Name</label>
+                <input type="text" id="ws-business" placeholder="e.g. Rahman Pharma Ltd" required />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Number</label>
+                <input type="tel" id="ws-whatsapp" placeholder="+880 1XXXXXXXXX" required />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="ws-email" placeholder="you@business.com" required />
+              </div>
+              <div class="form-group">
+                <label>Interested Plan</label>
+                <select id="ws-plan">
+                  <option value="starter">Starter — ৳4,000/month (500 SKUs)</option>
+                  <option value="growth" selected>Growth — ৳8,000/month (2,000 SKUs)</option>
+                  <option value="business">Business — ৳14,000/month (Unlimited)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>How many SKUs do you manage?</label>
+                <select id="ws-skus">
+                  <option>Less than 100</option>
+                  <option>100 – 500</option>
+                  <option>500 – 2,000</option>
+                  <option>2,000+</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Industry</label>
+                <select id="ws-industry">
+                  <option>Pharma / Healthcare</option>
+                  <option>FMCG / Grocery</option>
+                  <option>Cosmetics / Personal Care</option>
+                  <option>Hardware / Tools</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-waitlist">Join Waitlist — StockSentinel Q3 2026 →</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <span class="logo-mark">C</span>
+            <span class="logo-text">Collectra</span>
+          </a>
+          <p>Autonomous operations intelligence for Bangladeshi SMEs. Architected by SCM professionals. Built for the operational realities of South Asian supply chains.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Intelligence Suite</h5>
+            <a href="arcollect.html">ARCollect — Live</a>
+            <a href="stocksentinel.html">StockSentinel — Q3 2026</a>
+            <a href="procurebot.html">ProcureBot — Q4 2026</a>
+            <a href="vendorscore.html">VendorScore — Q1 2027</a>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="index.html#how">Deployment</a>
+            <a href="arcollect.html#pricing">ARCollect Pricing</a>
+            <a href="arcollect.html#contact">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Collectra. Engineered in Bangladesh 🇧🇩</span>
+        <span class="footer-mono">StockSentinel — Q3 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">✅ Waitlist confirmed — we'll contact you before Q3 2026 launch.</div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const payload = {
+        product: 'StockSentinel',
+        type: 'waitlist',
+        name: document.getElementById('ws-name').value,
+        business: document.getElementById('ws-business').value,
+        whatsapp: document.getElementById('ws-whatsapp').value,
+        email: document.getElementById('ws-email').value,
+        plan: document.getElementById('ws-plan').value,
+        skus: document.getElementById('ws-skus').value,
+        industry: document.getElementById('ws-industry').value,
+        submitted_at: new Date().toISOString()
+      };
+      try {
+        await fetch('https://collectra.app.n8n.cloud/webhook/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch(err) {}
+      window.location.href = 'thankyou.html?product=StockSentinel&type=waitlist';
+    });
+  </script>
+</body>
+</html>
