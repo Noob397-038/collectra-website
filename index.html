@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collectra — AR Automation for SMEs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="#" class="nav-logo">
+      <span class="logo-mark">C</span>
+      <span class="logo-text">Collectra</span>
+    </a>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#how">How it Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact" class="nav-cta">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products" class="mob-link">Products</a>
+    <a href="#how" class="mob-link">How it Works</a>
+    <a href="#pricing" class="mob-link">Pricing</a>
+    <a href="#contact" class="mob-link mob-cta">Get Started →</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-grid-lines"></div>
+
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>Live & Production Ready</span>
+    </div>
+
+    <h1 class="hero-title">
+      Stop Chasing.<br/>
+      <em>Start Collecting.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Collectra automates your accounts receivable follow-up — 
+      sending escalating reminders via Email & WhatsApp so your 
+      team never makes an awkward payment call again.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Free Trial →</a>
+      <a href="#how" class="btn-ghost">See How It Works</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" data-target="20">0</span><span class="stat-unit">days</span>
+        <span class="stat-label">Faster Collection</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="100">0</span><span class="stat-unit">%</span>
+        <span class="stat-label">Automated Follow-up</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="3">0</span><span class="stat-unit">hrs</span>
+        <span class="stat-label">Saved Daily</span>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Automated Reminders</span><span class="ticker-dot">◆</span>
+      <span>WhatsApp & Email</span><span class="ticker-dot">◆</span>
+      <span>Aging Reports</span><span class="ticker-dot">◆</span>
+      <span>Payment Tracking</span><span class="ticker-dot">◆</span>
+      <span>Zero Manual Work</span><span class="ticker-dot">◆</span>
+      <span>SME Ready</span><span class="ticker-dot">◆</span>
+      <span>Bangladesh First</span><span class="ticker-dot">◆</span>
+      <span>Automated Reminders</span><span class="ticker-dot">◆</span>
+      <span>WhatsApp & Email</span><span class="ticker-dot">◆</span>
+      <span>Aging Reports</span><span class="ticker-dot">◆</span>
+      <span>Payment Tracking</span><span class="ticker-dot">◆</span>
+      <span>Zero Manual Work</span><span class="ticker-dot">◆</span>
+      <span>SME Ready</span><span class="ticker-dot">◆</span>
+      <span>Bangladesh First</span><span class="ticker-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section class="problem" id="problem">
+    <div class="container">
+      <div class="section-tag">The Problem</div>
+      <h2 class="section-title">Your team is losing hours<br/><em>chasing money.</em></h2>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">📞</div>
+          <h3>Manual Phone Calls</h3>
+          <p>Finance teams spend 2–4 hours daily calling customers about overdue invoices. Awkward, inconsistent, and unscalable.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">💬</div>
+          <h3>WhatsApp Follow-ups</h3>
+          <p>Sending individual payment reminders on WhatsApp — some customers get 5 messages, others get none. No audit trail.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">📊</div>
+          <h3>No Aging Visibility</h3>
+          <p>Cash stuck in receivables isn't visible until month-end. By then, working capital is already impacted.</p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">🔁</div>
+          <h3>Repeat Defaulters</h3>
+          <p>Same customers delay every month. Without systematic escalation, there's no real pressure to pay on time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-tag">The Collectra Ecosystem</div>
+      <h2 class="section-title">One platform.<br/><em>Every AR workflow.</em></h2>
+
+      <div class="product-featured">
+        <div class="product-featured-badge">LIVE NOW</div>
+        <div class="product-featured-content">
+          <div class="product-featured-left">
+            <div class="product-logo-wrap">
+              <span class="product-logo-icon">AR</span>
+              <div>
+                <h3 class="product-name">ARCollect</h3>
+                <span class="product-tagline">Accounts Receivable Automation</span>
+              </div>
+            </div>
+            <p class="product-desc">
+              ARCollect is the flagship product of Collectra. It automatically sends escalating payment reminders to your customers via Email and WhatsApp — at exactly the right time, with exactly the right tone. Your team does nothing. The money comes faster.
+            </p>
+            <ul class="product-features">
+              <li><span class="feat-check">✓</span> 4-tier escalation: Day 7, 14, 21, 30</li>
+              <li><span class="feat-check">✓</span> Anti-duplicate smart sending</li>
+              <li><span class="feat-check">✓</span> Full & partial payment tracking</li>
+              <li><span class="feat-check">✓</span> Monday morning aging report</li>
+              <li><span class="feat-check">✓</span> Legal notice at Day 30</li>
+              <li><span class="feat-check">✓</span> Real-time Telegram notifications</li>
+              <li><span class="feat-check">✓</span> Bengali & English support</li>
+              <li><span class="feat-check">✓</span> Google Sheets database</li>
+            </ul>
+            <a href="#pricing" class="btn-primary">Start with ARCollect →</a>
+          </div>
+          <div class="product-featured-right">
+            <div class="dashboard-mock">
+              <div class="mock-header">
+                <div class="mock-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="mock-title">ARCollect Dashboard</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-stat-row">
+                  <div class="mock-stat red">
+                    <div class="mock-stat-label">Overdue</div>
+                    <div class="mock-stat-val">৳4,85,000</div>
+                    <div class="mock-stat-sub">12 invoices</div>
+                  </div>
+                  <div class="mock-stat amber">
+                    <div class="mock-stat-label">This Week</div>
+                    <div class="mock-stat-val">৳1,20,000</div>
+                    <div class="mock-stat-sub">Reminders sent</div>
+                  </div>
+                  <div class="mock-stat green">
+                    <div class="mock-stat-label">Collected</div>
+                    <div class="mock-stat-val">৳2,10,000</div>
+                    <div class="mock-stat-sub">This month</div>
+                  </div>
+                </div>
+                <div class="mock-table-head">
+                  <span>Customer</span>
+                  <span>Amount</span>
+                  <span>Days</span>
+                  <span>Status</span>
+                </div>
+                <div class="mock-row">
+                  <span>Rahman Traders</span>
+                  <span>৳85,000</span>
+                  <span class="days-red">21d</span>
+                  <span class="tag-urgent">Urgent</span>
+                </div>
+                <div class="mock-row">
+                  <span>Karim Stores</span>
+                  <span>৳42,000</span>
+                  <span class="days-amber">14d</span>
+                  <span class="tag-follow">Follow Up</span>
+                </div>
+                <div class="mock-row">
+                  <span>Hasan Trading</span>
+                  <span>৳1,20,000</span>
+                  <span class="days-green">7d</span>
+                  <span class="tag-new">Reminded</span>
+                </div>
+                <div class="mock-row">
+                  <span>MNS Garments</span>
+                  <span>৳65,000</span>
+                  <span class="days-red">30d</span>
+                  <span class="tag-legal">Legal Notice</span>
+                </div>
+                <div class="mock-pulse-row">
+                  <span class="pulse-dot"></span>
+                  <span>System running — last check 9:00 AM today</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coming Soon Products -->
+      <div class="products-coming">
+        <div class="coming-label">Coming Soon</div>
+        <div class="coming-grid">
+          <div class="coming-card">
+            <span class="coming-icon">📦</span>
+            <h4>StockSentinel</h4>
+            <p>Automated inventory alerts and smart reorder triggers for distributors.</p>
+            <span class="coming-tag">Q3 2026</span>
+          </div>
+          <div class="coming-card">
+            <span class="coming-icon">🛒</span>
+            <h4>ProcureBot</h4>
+            <p>WhatsApp-native purchase order automation with supplier confirmation tracking.</p>
+            <span class="coming-tag">Q4 2026</span>
+          </div>
+          <div class="coming-card">
+            <span class="coming-icon">🏭</span>
+            <h4>VendorScore</h4>
+            <p>Automated supplier performance scorecards with monthly reports and AI risk flags.</p>
+            <span class="coming-tag">Q1 2027</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">Set up once.<br/><em>Runs forever.</em></h2>
+
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>We set up your invoice sheet</h3>
+            <p>We configure your Google Sheets with all your customer and invoice data. Takes 48 hours from signup to go-live. No technical work needed from your side.</p>
+          </div>
+        </div>
+        <div class="how-connector"></div>
+        <div class="how-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>System runs every morning at 9 AM</h3>
+            <p>ARCollect checks every unpaid invoice daily. It knows which customers need a reminder today, what tier they're at, and what tone to use.</p>
+          </div>
+        </div>
+        <div class="how-connector"></div>
+        <div class="how-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Escalating messages sent automatically</h3>
+            <p>Day 7: friendly reminder. Day 14: firm follow-up with invoice PDF. Day 21: urgent notice to customer + CC to their manager. Day 30: formal legal notice.</p>
+          </div>
+        </div>
+        <div class="how-connector"></div>
+        <div class="how-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Payment confirmed — reminders stop</h3>
+            <p>When payment is received, your accountant submits the confirmation form. Status updates instantly. Thank-you message sent to customer. No more reminders.</p>
+          </div>
+        </div>
+        <div class="how-connector"></div>
+        <div class="how-step">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h3>Monday morning aging report in your inbox</h3>
+            <p>Every Monday at 8 AM, your finance manager gets a full aging report — colour-coded by risk level, showing total outstanding and breakdown by bucket.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCALATION TIERS -->
+  <section class="tiers">
+    <div class="container">
+      <div class="section-tag">Escalation Logic</div>
+      <h2 class="section-title">The right message.<br/><em>At the right time.</em></h2>
+      <div class="tiers-grid">
+        <div class="tier-card tier-1">
+          <div class="tier-day">Day 7</div>
+          <div class="tier-name">Friendly Reminder</div>
+          <div class="tier-channel">📧 Email</div>
+          <p class="tier-desc">A polite, professional reminder. Assumes the customer simply forgot. Soft tone, easy payment link.</p>
+        </div>
+        <div class="tier-card tier-2">
+          <div class="tier-day">Day 14</div>
+          <div class="tier-name">Second Notice</div>
+          <div class="tier-channel">📧 Email + 💬 WhatsApp</div>
+          <p class="tier-desc">Firmer tone. Invoice PDF attached. Clear payment deadline stated. Requests immediate action.</p>
+        </div>
+        <div class="tier-card tier-3">
+          <div class="tier-day">Day 21</div>
+          <div class="tier-name">Urgent Escalation</div>
+          <div class="tier-channel">📧 Email to Manager + 💬 WhatsApp</div>
+          <p class="tier-desc">CC'd to customer's manager. 48-hour warning. Credit hold threatened. Urgent, professional language.</p>
+        </div>
+        <div class="tier-card tier-4">
+          <div class="tier-day">Day 30</div>
+          <div class="tier-name">Legal Notice</div>
+          <div class="tier-channel">📧 Formal Email</div>
+          <p class="tier-desc">Formal legal notice referencing legal team, credit bureaus, and suspension of all credit facilities. 72-hour ultimatum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-tag">Pricing</div>
+      <h2 class="section-title">Less than one invoice.<br/><em>For a lifetime of collections.</em></h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">5,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">+ ৳8,000 one-time setup</div>
+          <ul class="plan-features">
+            <li>Up to 50 active invoices</li>
+            <li>Email reminders (4 tiers)</li>
+            <li>Weekly aging report</li>
+            <li>Payment confirmation form</li>
+            <li>Telegram notifications</li>
+            <li>Google Sheets dashboard</li>
+          </ul>
+          <a href="#contact" class="btn-outline">Get Started</a>
+        </div>
+
+        <div class="pricing-card featured-plan">
+          <div class="plan-badge">Most Popular</div>
+          <div class="plan-name">Growth</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">9,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">+ ৳12,000 one-time setup</div>
+          <ul class="plan-features">
+            <li>Up to 200 active invoices</li>
+            <li>Email + WhatsApp reminders</li>
+            <li>Bengali & English messages</li>
+            <li>Custom message templates</li>
+            <li>Monthly performance report</li>
+            <li>Priority WhatsApp support</li>
+            <li>Manager CC on Day 21</li>
+          </ul>
+          <a href="#contact" class="btn-primary">Get Started</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="plan-name">Business</div>
+          <div class="plan-price">
+            <span class="price-currency">৳</span>
+            <span class="price-num">15,000</span>
+            <span class="price-per">/month</span>
+          </div>
+          <div class="plan-setup">+ ৳20,000 one-time setup</div>
+          <ul class="plan-features">
+            <li>Unlimited invoices</li>
+            <li>All Growth features</li>
+            <li>Custom escalation schedule</li>
+            <li>Tally/QuickBooks integration</li>
+            <li>Dedicated onboarding call</li>
+            <li>Multi-user access</li>
+            <li>bKash/Nagad payment link</li>
+          </ul>
+          <a href="#contact" class="btn-outline">Get Started</a>
+        </div>
+      </div>
+      <div class="pricing-note">
+        🎯 First client offer: <strong>15-day free trial</strong> — zero setup fee, no commitment. Go live in 48 hours.
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="industries">
+    <div class="container">
+      <div class="section-tag">Who It's For</div>
+      <h2 class="section-title">Built for<br/><em>Bangladeshi SMEs.</em></h2>
+      <div class="industry-grid">
+        <div class="industry-card">💊 Pharma Distributors</div>
+        <div class="industry-card">🛒 FMCG Wholesalers</div>
+        <div class="industry-card">🧵 Garment Suppliers</div>
+        <div class="industry-card">⚙️ Industrial Manufacturers</div>
+        <div class="industry-card">🏗️ Building Materials</div>
+        <div class="industry-card">📦 Trading Companies</div>
+        <div class="industry-card">🌾 Agriculture Traders</div>
+        <div class="industry-card">🔌 Electronics Distributors</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-left">
+          <div class="section-tag">Get Started</div>
+          <h2 class="contact-title">Ready to stop<br/><em>chasing payments?</em></h2>
+          <p class="contact-sub">Fill the form and we'll set up your free 15-day trial within 48 hours. No technical work needed from your side.</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="contact-icon">📧</span>
+              <span>collectra.ops@gmail.com</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">💬</span>
+              <span>WhatsApp: +880 1XXXXXXXXX</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon">📍</span>
+              <span>Sylhet, Bangladesh</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right">
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="e.g. Karim Ahmed" required />
+            </div>
+            <div class="form-group">
+              <label>Business Name</label>
+              <input type="text" placeholder="e.g. Rahman Traders Ltd" required />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number</label>
+              <input type="tel" placeholder="+880 1XXXXXXXXX" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="you@business.com" required />
+            </div>
+            <div class="form-group">
+              <label>How many active invoices do you manage?</label>
+              <select>
+                <option>Less than 50</option>
+                <option>50 – 100</option>
+                <option>100 – 200</option>
+                <option>200+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Industry</label>
+              <select>
+                <option>Pharma / Healthcare</option>
+                <option>FMCG / Grocery</option>
+                <option>Garments / Textiles</option>
+                <option>Manufacturing</option>
+                <option>Trading / Import-Export</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary btn-full">Request Free Trial →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-mark">C</span>
+            <span class="logo-text">Collectra</span>
+          </a>
+          <p>Automated AR follow-up for Bangladeshi SMEs. Built by an SCM professional, for business professionals.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Products</h5>
+            <a href="#products">ARCollect</a>
+            <a href="#products">StockSentinel (Soon)</a>
+            <a href="#products">ProcureBot (Soon)</a>
+          </div>
+          <div class="footer-col">
+            <h5>Company</h5>
+            <a href="#how">How It Works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Collectra. Built in Bangladesh 🇧🇩</span>
+        <span class="footer-mono">v1.0 — ARCollect Live</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast">
+    ✅ Request sent! We'll WhatsApp you within 24 hours.
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
