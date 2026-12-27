@@ -45,7 +45,7 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
-**Live demo:** https://noob397-038.github.io/collectra-website/ (turn on GitHub Pages: Settings, Pages, Deploy from branch, `main` / root).
+**Live demo:** https://noob397-038.github.io/collectra-website/ (GitHub Pages, from `main` / root).
 
 ## Status
 
